@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zepto - Groceries Delivered in Minutes</title>
+
+    <meta name="description" content="Order groceries, fruits, vegetables, snacks and daily essentials online with Zepto.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOP OFFER STRIP -->
+    <div class="top-strip">
+        <b>FREE DELIVERY</b>
+        <span>✦</span>
+        Fresh groceries delivered to your doorstep in minutes
+        <span>✦</span>
+        <b>SHOP NOW</b>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-symbol">z</span>
+            zepto
+        </div>
+
+        <button class="deliver" id="locationBtn" type="button">
+            <span class="loc-icon">⌖</span>
+            <span>
+                <small>DELIVERING TO</small>
+                <b id="locationText">Select your location</b>
+            </span>
+        </button>
+
+        <div class="search">
+            <span>⌕</span>
+            <input
+                type="text"
+                id="search"
+                placeholder="Search for groceries, fruits, snacks..."
+                autocomplete="off"
+            >
+            <kbd>CTRL K</kbd>
+        </div>
+
+        <div class="head-actions">
+            <button id="accountBtn" type="button">♙ Account</button>
+
+            <button class="cart-head" id="openCart" type="button">
+                🛒 Cart
+                <b id="cartCount">0</b>
+            </button>
+        </div>
+
+    </header>
+
+    <!-- CATEGORY NAVIGATION -->
+    <nav class="category-nav" id="categoryNav">
+    </nav>
+
+    <main class="page">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="hero-kicker">
+                    <i></i>
+                    INDIA'S QUICK COMMERCE PLATFORM
+                </div>
+
+                <h1>
+                    Groceries<br>
+                    at <em>lightning</em><br>
+                    speed.
+                </h1>
+
+                <p>
+                    Everything you need, delivered fresh to your door.
+                    Your daily essentials are just a few taps away.
+                </p>
+
+                <button
+                    class="hero-cta"
+                    type="button"
+                    onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+                >
+                    Start Shopping <span>→</span>
+                </button>
+
+                <div class="hero-proof">
+                    <span>✓</span> Fresh products
+                    <b>•</b>
+                    <span>✓</span> Quick delivery
+                    <b>•</b>
+                    <span>✓</span> Great prices
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-orbit"></div>
+
+                <img
+                    class="hero-bag"
+                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=85"
+                    alt="Fresh groceries and vegetables"
+                >
+
+                <div class="delivery-pill">
+                    <strong>10</strong>
+                    <span>MIN<br>DELIVERY</span>
+                </div>
+
+                <div class="floating-note">
+                    <span>✓</span>
+                    <div>
+                        <b>Freshness guaranteed</b>
+                        <small>Quality you can trust</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BENEFITS -->
+        <section class="benefits">
+
+            <div>
+                <i>⚡</i>
+                <span>
+                    <b>Quick Delivery</b>
+                    <small>Fast doorstep delivery</small>
+                </span>
+            </div>
+
+            <div>
+                <i>🥬</i>
+                <span>
+                    <b>Fresh Products</b>
+                    <small>Quality you can trust</small>
+                </span>
+            </div>
+
+            <div>
+                <i>🏷️</i>
+                <span>
+                    <b>Best Offers</b>
+                    <small>Great prices every day</small>
+                </span>
+            </div>
+
+            <div>
+                <i>🔒</i>
+                <span>
+                    <b>Secure Shopping</b>
+                    <small>Safe online experience</small>
+                </span>
+            </div>
+
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section">
+
+            <div class="section-title">
+                <div>
+                    <div class="eyebrow">SHOP BY CATEGORY</div>
+                    <h2>What are you looking for?</h2>
+                </div>
+            </div>
+
+            <div class="category-grid" id="categoryGrid">
+            </div>
+
+        </section>
+
+        <!-- PROMO BANNER -->
+        <section class="promo">
+
+            <div>
+                <div class="promo-label">SPECIAL OFFER</div>
+
+                <h2>
+                    Fresh picks.<br>
+                    Better prices.
+                </h2>
+
+                <p>
+                    Discover amazing deals on your daily essentials.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+                >
+                    Explore Offers →
+                </button>
+            </div>
+
+            <div class="promo-images">
+                <img
+                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&q=80"
+                    alt="Fresh vegetables"
+                >
+
+                <img
+                    src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=300&q=80"
+                    alt="Fresh milk"
+                >
+            </div>
+
+            <div class="off-sticker">
+                UP TO
+                <b>25%</b>
+                OFF
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="section" id="products">
+
+            <div class="section-title">
+
+                <div>
+                    <div class="eyebrow">FRESHLY PICKED FOR YOU</div>
+
+                    <h2 id="productHeading">
+                        Popular Products
+                    </h2>
+
+                    <p class="sub"></p>>
+                        Fresh groceries and daily essentials
+                    </p>
+                </div>
+
+                <div class="sort-wrap">
+                    Sort by
+
+                    <select id="sort">
+                        <option value="default">Recommended</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- CATEGORY FILTER CHIPS -->
+            <div class="chips" id="chips"></div>
+
+            <!-- PRODUCT LIST FROM SUPABASE -->
+            <div class="product-grid" id="productGrid">
+            </div>
+
+            <!-- NO PRODUCTS MESSAGE -->
+            <div class="no-results hidden" id="noResults">
+                <h3>No products found</h3>
+                <p>Try searching for something else.</p>
+            </div>
+
+        </section>
+
+        <!-- APP BANNER -->
+        <section class="app-banner">
+
+            <div>
+                <div class="eyebrow">GROCERIES MADE EASY</div>
+
+                <h2>
+                    Your daily shopping,<br>
+                    made effortless.
+                </h2>
+
+                <p>
+                    Shop groceries, snacks, fruits and everyday essentials
+                    from the comfort of your home.
+                </p>
+
+                <div class="app-badges">
+                    <span>📱 Easy Shopping</span>
+                    <span>⚡ Quick Delivery</span>
+                </div>
+            </div>
+
+            <div class="phone-mock">
+
+                <div class="phone-top"></div>
+
+                <div class="phone-brand">zepto</div>
+
+                <div class="phone-search">
+                    🔍 Search products
+                </div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&q=80"
+                    alt="Groceries"
+                >
+
+                <div class="phone-row">
+                    Fresh Vegetables
+                    <b>₹24</b>
+                </div>
+
+                <div class="phone-row">
+                    Fresh Milk
+                    <b>₹52</b>
+                </div>
+
+                <div class="phone-bottom">
+                    🏠 Home　 🛒 Cart
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="page">
+
+            <div class="footer-top">
+
+                <div class="logo">
+                    <span class="logo-symbol">z</span>
+                    zepto
+                </div>
+
+                <p>
+                    Groceries delivered quickly to your doorstep.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <div>
+                    <b>ABOUT US</b>
+                    <a href="#products" id="aboutBtn">About Zepto</a>
+                    <a href="#products">Our Products</a>
+                </div>
+
+                <div>
+                    <b>HELP</b>
+                    <a href="#products" id="helpBtn">Customer Support</a>
+                    <a href="#products">FAQs</a>
+                </div>
+
+                <div>
+                    <b>ACCOUNT</b>
+                    <a href="#products" id="ordersBtn">My Orders</a>
+                    <a href="#products" id="adminBtn">Admin Panel</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Zepto Website Project. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- CART BACKGROUND SHADE -->
+    <div class="shade hidden" id="shade"></div>
+
+    <!-- CART PANEL -->
+    <aside class="cart-panel" id="cartPanel">
+
+        <div class="panel-head">
+
+            <div>
+                <small>YOUR SHOPPING BAG</small>
+
+                <h2>
+                    My Cart
+                    <span id="cartItemsCount">0 items</span>
+                </h2>
+            </div>
+
+            <button
+                class="x"
+                id="closeCart"
+                type="button"
+                aria-label="Close cart"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="cart-list" id="cartList">
+        </div>
+
+        <div class="cart-bottom" id="cartBottom">
+
+            <div class="coupon">
+                🎁 Special offers available
+                <b>Explore</b>
+            </div>
+
+            <div class="bill-row">
+                <span>Item Total</span>
+                <b id="itemTotal">₹0</b>
+            </div>
+
+            <div class="bill-row">
+                <span>Delivery Fee</span>
+                <b id="delivery">₹0</b>
+            </div>
+
+            <div class="bill-total">
+                <span>Grand Total</span>
+                <b id="grandTotal">₹0</b>
+            </div>
+
+            <button
+                class="checkout"
+                id="checkoutBtn"
+                type="button"
+            >
+                Proceed to Checkout
+                <span id="modalTotal">₹0</span>
+            </button>
+
+            <small class="safe">
+                🔒 Secure shopping experience
+            </small>
+
+        </div>
+
+    </aside>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal hidden" id="checkoutModal">
+
+        <div class="modal-head">
+
+            <div>
+                <small>FINAL STEP</small>
+                <h2>Delivery Details</h2>
+            </div>
+
+            <button
+                class="x"
+                type="button"
+                onclick="document.getElementById('checkoutModal').classList.add('hidden')"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form id="checkoutForm">
+
+            <label>
+                Full Name
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+            </label>
+
+            <label>
+                Mobile Number
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Enter your mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+            </label>
+
+            <label>
+                Delivery Address
+                <textarea
+                    name="address"
+                    placeholder="Enter your complete address"
+                    required
+                ></textarea>
+            </label>
+
+            <label>
+                Payment Method
+                <select name="payment" required>
+                    <option value="">Select payment method</option>
+                    <option value="COD">Cash on Delivery</option>
+                    <option value="UPI">UPI (Demo)</option>
+                </select>
+            </label>
+
+            <button class="checkout" type="submit">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div class="modal hidden" id="successModal">
+
+        <div class="success-mark">✓</div>
+
+        <small>ORDER CONFIRMED</small>
+
+        <h2>Thank You!</h2>
+
+        <p>
+            Your order has been placed successfully.
+        </p>
+
+        <p>
+            Your Order ID:
+        </p>
+
+        <div class="order-id" id="orderId">
+            ZE000000
+        </div>
+
+        <div class="timeline">
+
+            <div class="done">
+                1
+                <small>Ordered</small>
+            </div>
+
+            <i></i>
+
+            <div class="active">
+                2
+                <small>Preparing</small>
+            </div>
+
+            <i></i>
+
+            <div>
+                3
+                <small>Delivered</small>
+            </div>
+
+        </div>
+
+        <button
+            class="checkout"
+            id="doneBtn"
+            type="button"
+        >
+            Continue Shopping
+        </button>
+
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal hidden" id="loginModal">
+
+        <div class="modal-head">
+
+            <div>
+                <small>WELCOME BACK</small>
+                <h2>My Account</h2>
+            </div>
+
+            <button
+                class="x"
+                type="button"
+                onclick="document.getElementById('loginModal').classList.add('hidden')"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form id="loginForm">
+
+            <label>
+                Email Address
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </label>
+
+            <label>
+                Password
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </label>
+
+            <button class="checkout" type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <small class="safe">
+            Demo login only. Real authentication is not enabled yet.
+        </small>
+
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div class="modal wide hidden" id="adminModal">
+
+        <div class="modal-head">
+
+            <div>
+                <small>WEBSITE MANAGEMENT</small>
+                <h2>Admin Dashboard</h2>
+            </div>
+
+            <button
+                class="x"
+                type="button"
+                onclick="document.getElementById('adminModal').classList.add('hidden')"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="admin-stats">
+
+            <div>
+                <small>Total Products</small>
+                <b>15</b>
+                <em>Available products</em>
+            </div>
+
+            <div>
+                <small>Orders</small>
+                <b>0</b>
+                <em>Demo data</em>
+            </div>
+
+            <div>
+                <small>Customers</small>
+                <b>0</b>
+                <em>Demo data</em>
+            </div>
+
+            <div>
+                <small>Stock Status</small>
+                <b>Active</b>
+                <em class="warn">Demo dashboard</em>
+            </div>
+
+        </div>
+
+        <h3 class="table-title">Product Management</h3>
+
+        <div class="admin-table">
+
+            <div>
+                <b>Product</b>
+                <b>Category</b>
+                <b>Price</b>
+                <b>Status</b>
+            </div>
+
+            <div>
+                <span>Products</span>
+                <span>All Categories</span>
+                <span>—</span>
+                <em>Active</em>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOAST MESSAGE -->
+    <div class="toast" id="toast"></div>
+
+    <!-- SUPABASE JAVASCRIPT LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- WEBSITE JAVASCRIPT -->
+    <script src="app.js"></script>
+
+</body>
+</html>
